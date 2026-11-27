@@ -70,7 +70,7 @@ int main(){
     FILE *fich2;
 	fich2 = fopen("vitesse_exp.csv","w");
 	float r;
-    for ( r = 0.1; r < 10; r += 0.1){
+    for ( r = 0.1; r < 20; r += 0.1){
         fprintf(fich2, "%f %f \n", r,v(r));
     }
     fclose(fich2);
