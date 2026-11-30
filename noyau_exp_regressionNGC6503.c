@@ -36,12 +36,12 @@ g : fonction à intégrer dans le calcul de Meff(r) en prenant ici le modèle ex
 */
 
 float g(float r_prime, float r){
-    float gunc,pi = 3.141592653589793, sigma0=1e9, rc=2, x= r_prime/r;
+    float gunc,pi = 3.141592653589793, sigma0=9e8, rc=1.6, x= r_prime/r;
     gunc = sigma0*exp(-r_prime/rc)*r_prime*K(x);
     return gunc;
 }
 
-float Meff(float r){
+/*float Meff(float r){
     float teta, pi = 3.141592653589793, rc=2;
     float a=0.001, b=30,alpha=0,beta=0,Isim;
     int k,n=1000;
@@ -59,6 +59,22 @@ float Meff(float r){
 
 	return 2*pi*Isim;
 }
+*/
+
+float Meff(float r){
+    float teta, pi = 3.141592653589793, rc=1.6, M=100;   // MODIF : M nombre de mailles par unité de x = r'/r
+    float a=0.001, b=30,s=0;
+    int n = b * M / r;         // MODIF : n dépend de r pour que le pas soit h = r/M
+    float h=r/M;                   // MODIF : x = r'/r avance de 1/M à chaque maille
+	int i;
+	// MODIF : méthode du point milieu à la place de Simpson
+	// r' = (i+0.5)*h donc x = (i+0.5)/M : x=1 tombe entre deux mailles, jamais sur le pôle
+	for(i=0; i<n; i=i+1){
+		s=s+g((i+0.5)*h, r);
+	}
+
+	return 2*pi*s*h;               // MODIF
+}
 
 float v(float r){
     float G = 4.3e-6 ;
@@ -69,7 +85,7 @@ int main(){
     FILE *fich2;
 	fich2 = fopen("vitesse_exp_regressionNGC6503.csv","w");
 	float r;
-    for ( r = 0.1; r < 10; r += 0.1){
+    for ( r = 0.1; r < 25; r += 0.1){
         fprintf(fich2, "%f %f \n", r,v(r));
     }
     fclose(fich2);

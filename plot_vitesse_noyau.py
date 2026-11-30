@@ -12,6 +12,8 @@ data_kt = np.loadtxt("vitesse_kt.csv")
 data_exp = np.loadtxt("vitesse_exp.csv")
 data_gauss = np.loadtxt("Approx_gauss.csv")
 data_reg=np.loadtxt("vitesse_exp_regressionNGC6503.csv")
+data_MOND=np.loadtxt("vitesse_MOND_reg.csv")
+
 
 r_kt = data_kt[:, 0]
 v_kt = data_kt[:, 1]
@@ -26,6 +28,9 @@ v_gauss = data_gauss[:, 2]
 r_reg=data_reg[:, 0]
 v_reg=data_reg[:, 1]
 
+r_MOND=data_MOND[:, 0]
+v_MOND=data_MOND[:, 1]
+
 y=r_exp/2*rc
 
 v_exact_exp=np.sqrt((G*Mtot/rc)*2*(y**2)*(i0(y)*k0(y)-i1(y)*k1(y)))
@@ -35,8 +40,8 @@ MtotNGC6503=2*np.pi*sigma_NGC*rc_NGC*rc_NGC
 print(MtotNGC6503)
 plt.figure()
 
-plt.plot(r_kt, v_kt, label="Numérique",)
-plt.plot(r_kt,v_exact_kt, label="Analytique")
+plt.plot(r_kt, v_kt, color="blue", linestyle="--", linewidth=3, label="Numérique")
+plt.plot(r_kt,v_exact_kt, color="orange", linewidth=1, label="Analytique")
 plt.xlabel("Rayon $r$ (kpc)")
 plt.ylabel("Vitesse $V_c$ (km/s)")
 plt.title("Courbes de vitesse")
@@ -48,8 +53,8 @@ plt.show()
 
 plt.figure()
 
-plt.plot(r_exp, v_exp, label="Numérique",)
-plt.plot(r_exp,v_exact_exp, label="Analytique")
+plt.plot(r_exp, v_exp, color="blue", linestyle="--", linewidth=3, label="Numérique",)
+plt.plot(r_exp,v_exact_exp, color="orange", linewidth=1, label="Analytique")
 plt.xlabel("Rayon $r$ (kpc)")
 plt.ylabel("Vitesse $V_c$ (km/s)")
 plt.title("Courbes de vitesse")
@@ -77,9 +82,11 @@ r_NGC6503 = np.array([0.660,1.389,2.118,2.847,3.542,4.271,5.000,5.729,6.458,7.15
 v_NGC6503 = np.array([0.772,1.002,1.103,1.183,1.212,1.212,1.170,1.164,1.164,1.164,1.155,1.155,1.164,1.172,1.172,1.181,1.174,1.162,1.151,1.172,1.161,1.155,1.155,1.155,1.143,1.153,1.143,1.162,1.153,1.183,1.153])*100
 plt.figure()
 plt.plot(r_NGC6503, v_NGC6503, label="NGC 6503", marker='+')
-plt.plot(r_reg, v_reg)
+plt.plot(r_reg, v_reg, label = "Profil exponentiel numérique")
+plt.plot(r_MOND, v_MOND, label = "MOND")
 plt.xlabel("Rayon $r$ (kpc)")
 plt.ylabel("Vitesse $v$ (km/s)")
 plt.title("Courbe de vitesse de rotation de NGC6503")
+plt.legend()
 plt.grid()
 plt.savefig("Courbe_de_vitesse_de_rotation_de_NGC6503.png")

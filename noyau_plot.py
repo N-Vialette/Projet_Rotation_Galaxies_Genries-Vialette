@@ -12,7 +12,7 @@ plt.figure()
 plt.plot(x, k)
 
 plt.xlabel("x")
-plt.ylabel("Noyau")
+plt.ylabel("K(x)")
 plt.title("Noyau")
 plt.grid()
 plt.xlim(0, 3)

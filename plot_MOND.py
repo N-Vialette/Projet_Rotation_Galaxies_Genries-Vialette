@@ -14,7 +14,6 @@ plt.xlabel("Rayon $r$ (kpc)")
 plt.ylabel("Vitesse $V_c$ (km/s)")
 plt.title("Courbe de rotation (MOND)")
 plt.grid()
-plt.legend()
 plt.xlim(0, 24)
 
 plt.savefig("courbe_MOND.png")

@@ -41,7 +41,7 @@ float g(float r_prime, float r){
     return gunc;
 }
 
-float Meff(float r){
+/*float Meff(float r){
     float teta, pi = 3.141592653589793, rc=1;
     float a=0.001, b=30,alpha=0,beta=0,Isim;
     int k,n=1000;
@@ -58,6 +58,22 @@ float Meff(float r){
 	Isim=h/3*(g(a, r)+4*alpha +2*beta + g(b, r));
 
 	return 2*pi*Isim;
+}
+*/
+
+float Meff(float r){
+    float teta, pi = 3.141592653589793, rc=1, M=100;   // MODIF : M nombre de mailles par unité de x = r'/r
+    float a=0.001, b=30,s=0;
+    int n = b * M / r;         // MODIF : n dépend de r pour que le pas soit h = r/M
+    float h=r/M;                   // MODIF : x = r'/r avance de 1/M à chaque maille
+	int i;
+	// MODIF : méthode du point milieu à la place de Simpson
+	// r' = (i+0.5)*h donc x = (i+0.5)/M : x=1 tombe entre deux mailles, jamais sur le pôle
+	for(i=0; i<n; i=i+1){
+		s=s+g((i+0.5)*h, r);
+	}
+
+	return 2*pi*s*h;               // MODIF
 }
 
 float v(float r){
@@ -89,7 +105,7 @@ int main(){
     FILE *fich2;
 	fich2 = fopen("vitesse_kt.csv","w");
 	float r;
-    for ( r = 0.1; r < 10; r += 0.1){
+    for ( r = 0.1; r < 20; r += 0.1){
         fprintf(fich2, "%f %f %f\n", r,v(r),vkt_exact(r));
     }
     fclose(fich2);
