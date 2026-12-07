@@ -32,13 +32,13 @@ g : fonction à intégrer dans le calcul de Meff(r) en prenant ici le modèle ex
 */
 
 float g(float r_prime, float r){
-    float gunc,pi = 3.141592653589793, sigma0=9e8, rc=1.6, x= r_prime/r;
+    float gunc,pi = 3.141592653589793, sigma0=6e8, rc=1.721, x= r_prime/r;
     gunc = sigma0*exp(-r_prime/rc)*r_prime*K(x);
     return gunc;
 }
 
 float Meff(float r){
-    float teta, pi = 3.141592653589793, rc=1.6, M=100;   // MODIF : M nombre de mailles par unité de x = r'/r
+    float teta, pi = 3.141592653589793, rc=1.721, M=100;   // MODIF : M nombre de mailles par unité de x = r'/r
     float a=0.001, b=30,s=0;
     int n = b * M / r;         // MODIF : n dépend de r pour que le pas soit h = r/M
     float h=r/M;                   // MODIF : x = r'/r avance de 1/M à chaque maille

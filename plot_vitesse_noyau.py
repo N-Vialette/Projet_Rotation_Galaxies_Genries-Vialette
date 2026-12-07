@@ -1,7 +1,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.special import i0, i1, k0, k1 
-
+print("Le script démarre")
 rc=1
 sigma=1e10
 G = 4.3e-6
@@ -13,6 +13,7 @@ data_exp = np.loadtxt("vitesse_exp.csv")
 data_gauss = np.loadtxt("Approx_gauss.csv")
 data_reg=np.loadtxt("vitesse_exp_regressionNGC6503.csv")
 data_MOND=np.loadtxt("vitesse_MOND_reg.csv")
+data_ngc=np.loadtxt("ngc6503_donnees.txt")
 
 
 r_kt = data_kt[:, 0]
@@ -90,3 +91,17 @@ plt.title("Courbe de vitesse de rotation de NGC6503")
 plt.legend()
 plt.grid()
 plt.savefig("Courbe_de_vitesse_de_rotation_de_NGC6503.png")
+
+
+r_obs = data_ngc[:, 0]
+v_obs = data_ngc[:, 1]*100
+v_moins = data_ngc[: ,2]*100
+v_plus = data_ngc[: ,3]*100
+sigma = (v_plus-v_moins)/2
+
+v_MOND_interp=np.interp(r_obs,r_MOND,v_MOND) #juste donner 31 valeurs de MOND...
+
+def chi2(v_obs, v_MOND, sigma):
+    return np.sum(((v_MOND-v_obs)/sigma)**2)
+
+print("chi2= ", chi2(v_obs, v_MOND_interp, sigma))

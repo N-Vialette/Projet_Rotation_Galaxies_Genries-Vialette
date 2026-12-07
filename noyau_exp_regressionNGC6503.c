@@ -36,7 +36,7 @@ g : fonction à intégrer dans le calcul de Meff(r) en prenant ici le modèle ex
 */
 
 float g(float r_prime, float r){
-    float gunc,pi = 3.141592653589793, sigma0=9e8, rc=1.6, x= r_prime/r;
+    float gunc,pi = 3.141592653589793, sigma0=2e9, rc=1.6, x= r_prime/r;
     gunc = sigma0*exp(-r_prime/rc)*r_prime*K(x);
     return gunc;
 }
